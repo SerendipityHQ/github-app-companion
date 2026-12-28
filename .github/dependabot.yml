@@ -1,0 +1,38 @@
+version: 2
+
+# Every pull request is assigned, so that it shows up among the ones to handle, and carries
+# [Status] Automerge, so that Kodiak merges it once its checks pass (.github/.kodiak.toml).
+
+updates:
+    -   package-ecosystem: "npm"
+        directory: "/"
+        versioning-strategy: "increase"
+        schedule:
+            interval: "daily"
+        assignees:
+            - "Aerendir"
+        commit-message:
+            prefix: "chore"
+            include: "scope"
+        labels:
+            - "Dependabot"
+            - "[Type] Dependencies"
+            - "[Lang] TypeScript"
+            - "[Status] Automerge"
+        open-pull-requests-limit: 1000
+
+    -   package-ecosystem: "github-actions"
+        directory: "/"
+        schedule:
+            interval: "daily"
+        assignees:
+            - "Aerendir"
+        commit-message:
+            prefix: "chore"
+            include: "scope"
+        labels:
+            - "Dependabot"
+            - "[Type] Dependencies"
+            - "[Lang] GitHub Actions"
+            - "[Status] Automerge"
+        open-pull-requests-limit: 1000

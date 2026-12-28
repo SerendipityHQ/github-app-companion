@@ -1,0 +1,7 @@
+# Kodiak merges a pull request labelled [Status] Automerge once the checks master's protection requires
+# have passed, and deletes its branch. It does nothing on a branch without protection.
+version = 1
+
+merge.automerge_label = "[Status] Automerge"
+merge.delete_branch_on_merge = true
+merge.message.include_pull_request_url = true
