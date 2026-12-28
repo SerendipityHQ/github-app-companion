@@ -1,0 +1,18 @@
+# The checks a commit must pass, the same ones CI runs: each goes through its npm script, so that
+# the two cannot drift apart.
+
+pre-commit:
+    parallel: true
+    jobs:
+        - name: format
+          run: npm run check-format
+        - name: types
+          run: npm run check-types
+        - name: lint
+          run: npm run check-lint
+        - name: dead-code
+          run: npm run check-dead-code
+        - name: duplicates
+          run: npm run check-duplicates
+        - name: tests
+          run: npm run test

@@ -1,0 +1,57 @@
+{
+    "name": "github-app-companion",
+    "version": "0.0.0",
+    "description": "Work with Git as a GitHub App: publish signed commits, also after a rebase",
+    "license": "MIT",
+    "author": "Adamo Crespi",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/SerendipityHQ/github-app-companion.git"
+    },
+    "keywords": [
+        "git",
+        "github-app",
+        "signed-commits",
+        "push",
+        "rebase",
+        "cli"
+    ],
+    "type": "module",
+    "bin": {
+        "git-as-app": "dist/main.js"
+    },
+    "files": [
+        "dist"
+    ],
+    "engines": {
+        "node": ">=22.12"
+    },
+    "scripts": {
+        "build": "tsc --project tsconfig.build.json",
+        "check": "npm run check-format && npm run check-types && npm run check-lint && npm run check-dead-code && npm run check-duplicates && npm run test",
+        "check-dead-code": "knip",
+        "check-duplicates": "jscpd src tests",
+        "check-format": "prettier --check .",
+        "check-lint": "eslint . --max-warnings 0",
+        "check-types": "tsc --noEmit",
+        "fix-format": "prettier --write .",
+        "prepack": "npm run build",
+        "test": "vitest run --coverage"
+    },
+    "devDependencies": {
+        "@eslint/js": "10.0.1",
+        "@types/node": "22.20.8",
+        "@vitest/coverage-v8": "5.1.2",
+        "eslint": "10.17.0",
+        "jscpd": "5.5.0",
+        "knip": "6.59.0",
+        "lefthook": "2.3.3",
+        "prettier": "3.10.3",
+        "typescript": "6.0.3",
+        "typescript-eslint": "8.77.0",
+        "vitest": "5.1.2"
+    },
+    "allowScripts": {
+        "lefthook": true
+    }
+}
