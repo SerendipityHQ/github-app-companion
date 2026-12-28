@@ -18,6 +18,16 @@ git as-app push --force-with-lease
 
 The second form publishes a branch after a rebase, or after a commit was amended. It replaces the branch only when nobody has changed it in the meantime.
 
+## Development
+
+Node is the only thing to install. The checks run before every commit, through [Lefthook](https://lefthook.dev), and again in CI:
+
+```bash
+npm ci
+npx lefthook install
+npm run check
+```
+
 ## Independence
 
 This is an independent project: it is not made, sponsored or endorsed by GitHub.
