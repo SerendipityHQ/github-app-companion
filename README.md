@@ -2,14 +2,21 @@
 
 Work with Git as a GitHub App, in repositories that require signed commits.
 
-> [!WARNING]
-> Not published on npm yet: the first version is being tried.
-
 ## Why
 
 A GitHub App that commits with `git push` cannot sign its commits: GitHub documents [signature verification for bots](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification) only for commits created through its API. Where a rule requires signed commits, the push of an App is refused.
 
 This tool publishes local commits through GitHub's API, so that GitHub signs them as the App. You commit, amend and rebase with Git as usual, and replace only the push.
+
+## Install
+
+It needs Git and Node 22.12 or later.
+
+```bash
+npm install --global github-app-companion
+```
+
+The package installs `git-as-app`, which Git runs as `git as-app`.
 
 ## Usage
 

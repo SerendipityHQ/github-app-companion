@@ -1,9 +1,11 @@
 {
     "name": "github-app-companion",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Work with Git as a GitHub App: publish signed commits, also after a rebase",
     "license": "MIT",
     "author": "Adamo Crespi",
+    "homepage": "https://github.com/SerendipityHQ/github-app-companion#readme",
+    "bugs": "https://github.com/SerendipityHQ/github-app-companion/issues",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/SerendipityHQ/github-app-companion.git"
@@ -35,6 +37,7 @@
         "check-lint": "eslint . --max-warnings 0",
         "check-types": "tsc --noEmit",
         "fix-format": "prettier --write .",
+        "prebuild": "node --eval \"fs.rmSync('dist', { recursive: true, force: true })\"",
         "prepack": "npm run build",
         "test": "vitest run --coverage"
     },
